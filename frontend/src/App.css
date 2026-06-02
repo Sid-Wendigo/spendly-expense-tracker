@@ -1,0 +1,381 @@
+/* ==========================================================================
+   1. GLOBAL RESET & BOX SIZING
+   ========================================================================== */
+*, *::before, *::after { 
+  box-sizing: border-box; 
+}
+
+/* ==========================================================================
+   2. CSS VARIABLES (THEMING & DESIGN TOKENS)
+   ========================================================================== */
+/* Light Theme (Default) */
+:root {
+  --primary: #6366f1;         /* Indigo */
+  --primary-hover: #4f46e5;
+  --danger: #ef4444;          /* Red */
+  --bg-color: #f8fafc;        /* Light Gray/Blue background */
+  --surface: #ffffff;         /* Card background */
+  --surface-alt: #f1f5f9;     /* Input/Secondary background */
+  --text-main: #0f172a;       /* Dark slate text */
+  --text-muted: #64748b;      /* Muted slate text */
+  --border: #e2e8f0;          /* Subtle borders */
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  color-scheme: light;
+}
+
+/* Dark Theme Overrides */
+[data-theme='dark'] {
+  --primary: #818cf8;
+  --primary-hover: #6366f1;
+  --danger: #f87171;
+  --bg-color: #0f172a;        /* Deep slate background */
+  --surface: #1e293b;         /* Dark card background */
+  --surface-alt: #334155;     /* Dark input background */
+  --text-main: #f8fafc;       /* Light text */
+  --text-muted: #94a3b8;      /* Muted light text */
+  --border: #334155;          /* Dark borders */
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.5);
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   3. BASE TYPOGRAPHY & BODY STYLES
+   ========================================================================== */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  /* Smooth transitions for theme toggling */
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden; /* Prevent accidental horizontal scrolling */
+}
+
+/* ==========================================================================
+   4. NAVIGATION BAR
+   ========================================================================== */
+.top-nav {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100; /* Ensure nav stays above scrolling content */
+}
+
+.brand { 
+  font-size: 1.5rem; 
+  font-weight: 800; 
+  display: flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  color: var(--primary); 
+}
+
+.nav-actions { 
+  display: flex; 
+  align-items: center; 
+  gap: 1rem; 
+}
+
+.theme-toggle { 
+  background: transparent; 
+  border: none; 
+  color: var(--text-main); 
+  font-size: 1.5rem; 
+  cursor: pointer; 
+  padding: 0.5rem; 
+  width: auto; 
+}
+
+.theme-toggle:hover { 
+  background: transparent; 
+  transform: none; 
+  box-shadow: none;
+}
+
+.user-profile { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.75rem; 
+  font-weight: 600; 
+  margin-left: 1rem; 
+}
+
+.avatar { 
+  background: var(--primary); 
+  color: white; 
+  width: 36px; 
+  height: 36px; 
+  border-radius: 50%; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+
+/* ==========================================================================
+   5. MAIN LAYOUT & CONTAINERS
+   ========================================================================== */
+.app-container {
+  max-width: 1300px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 400px 1fr; /* Sidebar | Main Content */
+  gap: 2rem;
+}
+
+/* Responsive collapse for tablets and mobile */
+@media (max-width: 968px) { 
+  .app-container { grid-template-columns: 1fr; } 
+}
+
+.panel {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+h2 { 
+  margin: 0 0 1.5rem 0; 
+  font-size: 1.25rem; 
+  color: var(--text-main); 
+}
+
+/* ==========================================================================
+   6. FORMS & INPUTS
+   ========================================================================== */
+.form-group { margin-bottom: 1rem; }
+
+label { 
+  display: block; 
+  font-size: 0.875rem; 
+  font-weight: 600; 
+  margin-bottom: 0.5rem; 
+  color: var(--text-main); 
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface-alt);
+  color: var(--text-main);
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none; 
+  border-color: var(--primary); 
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); /* Accessible focus ring */
+}
+
+/* ==========================================================================
+   7. BUTTONS
+   ========================================================================== */
+button {
+  width: 100%; 
+  background: var(--primary); 
+  color: white; 
+  border: none; 
+  padding: 0.8rem;
+  border-radius: 8px; 
+  font-weight: 600; 
+  cursor: pointer; 
+  transition: 0.2s ease;
+}
+
+button:hover { 
+  background: var(--primary-hover); 
+  transform: translateY(-1px); 
+  box-shadow: var(--shadow); 
+}
+
+button.secondary { 
+  background: var(--surface-alt); 
+  color: var(--text-main); 
+  margin-top: 0.5rem; 
+}
+
+button.secondary:hover { 
+  background: var(--border); 
+  color: var(--text-main); 
+  transform: none; 
+  box-shadow: none; 
+}
+
+button.danger { 
+  background: transparent; 
+  color: var(--danger); 
+  border: 1px solid var(--danger); 
+  width: auto; 
+  padding: 0.4rem 0.8rem; 
+}
+
+button.danger:hover { 
+  background: var(--danger); 
+  color: white; 
+}
+
+/* Header utility button */
+.add-btn { 
+  width: auto; 
+  display: flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  padding: 0.6rem 1rem; 
+}
+
+/* ==========================================================================
+   8. SPECIFIC UI COMPONENTS (CHART, FILTERS, LIST)
+   ========================================================================== */
+/* Chart Container */
+.chart-container { 
+  height: 350px; 
+  margin-top: 1.5rem; 
+}
+
+.total-spent { 
+  font-size: 2.5rem; 
+  font-weight: 800; 
+  color: var(--text-main); 
+  text-align: center; 
+  margin-bottom: 1rem;
+}
+
+/* Filters Grid */
+.filters { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+  gap: 1rem; 
+  margin-bottom: 1.5rem; 
+}
+
+/* Transaction List Items */
+.expense-item {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  padding: 1rem; 
+  border: 1px solid var(--border); 
+  border-radius: 12px; 
+  margin-bottom: 1rem;
+  background: var(--surface); 
+  transition: transform 0.2s;
+}
+
+.expense-item:hover { 
+  transform: translateY(-2px); 
+  border-color: var(--primary); 
+}
+
+.expense-info h3 { 
+  margin: 0 0 0.25rem 0; 
+  font-size: 1.1rem; 
+}
+
+.expense-meta { 
+  font-size: 0.85rem; 
+  color: var(--text-muted); 
+}
+
+.expense-amount { 
+  font-size: 1.25rem; 
+  font-weight: 700; 
+  text-align: right; 
+  margin-bottom: 0.5rem; 
+}
+
+/* List Item Actions */
+.actions { 
+  display: flex; 
+  gap: 0.5rem; 
+  justify-content: flex-end; 
+}
+
+button.edit-btn { 
+  background: var(--surface-alt); 
+  color: var(--text-main); 
+  width: auto; 
+  padding: 0.4rem 0.8rem; 
+}
+
+/* Fallback UI */
+.empty-state { 
+  text-align: center; 
+  padding: 3rem; 
+  color: var(--text-muted); 
+}
+
+/* ==========================================================================
+   9. MODAL / OVERLAY COMPONENT
+   ========================================================================== */
+/* Full screen backdrop */
+.modal-overlay {
+  position: fixed;
+  top: 0; 
+  left: 0; 
+  width: 100vw; 
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px); /* Adds modern blur effect behind modal */
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  z-index: 1000; /* Ensures modal sits on top of all application content */
+  padding: 1rem;
+}
+
+/* Modal box */
+.modal-content {
+  background: var(--surface);
+  padding: 2rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border);
+  animation: slideUp 0.2s ease-out; /* Entrance animation */
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal Header & Close Button */
+.modal-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 1.5rem; 
+}
+
+.modal-header h2 { margin: 0; }
+
+.close-btn { 
+  background: transparent; 
+  color: var(--text-muted); 
+  border: none; 
+  width: auto; 
+  padding: 0.5rem; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  border-radius: 50%; 
+}
+
+.close-btn:hover { 
+  background: var(--surface-alt); 
+  color: var(--danger); 
+  transform: none; 
+  box-shadow: none; 
+}
